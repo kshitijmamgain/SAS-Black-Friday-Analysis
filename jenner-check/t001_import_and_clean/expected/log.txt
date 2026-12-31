@@ -1,0 +1,185 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* write a small sample of the Black Friday train.csv for the import step */
+5          filename trainsmp "train.csv";
+6          data _null_;
+7          file trainsmp;
+8          put 'User_ID,Product_ID,Gender,Age,Occupation,City_Category,Stay_In_Current_City_Years,Marital_Status,Product_Category_1,Product_Category_2,Product_Category_3,Purchase';
+9          put '1000003,P00069042,M,0-17,13,B,0,0,2,15,,22096';
+10         put '1000002,P00068942,F,0-17,11,C,0,0,8,8,,11674';
+11         put '1000010,P00285442,F,18-25,15,C,4+,1,6,2,14,15735';
+12         put '1000012,P00097242,M,55+,5,C,1,0,1,8,,14802';
+13         put '1000005,P00057642,M,51-55,20,C,0,1,15,8,14,11847';
+14         put '1000003,P00285442,M,0-17,13,B,0,0,6,2,16,4438';
+15         put '1000012,P00087842,M,55+,5,C,1,0,6,15,14,14918';
+16         put '1000007,P00285442,M,18-25,17,A,4+,1,2,15,,23347';
+17         put '1000007,P00248942,M,18-25,17,A,4+,1,4,5,16,5974';
+18         put '1000003,P00110742,M,0-17,13,B,0,0,2,2,,6175';
+19         put '1000005,P00025842,M,51-55,20,C,0,1,2,15,,20182';
+20         put '1000010,P00097242,F,18-25,15,C,4+,1,2,,,22357';
+21         put '1000012,P00034242,M,55+,5,C,1,0,15,,,13273';
+22         put '1000007,P00085442,M,18-25,17,A,4+,1,15,15,14,2406';
+23         put '1000004,P00069042,M,46-50,13,A,4+,0,1,8,,3554';
+24         put '1000001,P00110742,M,18-25,12,C,0,0,8,2,,1035';
+25         put '1000002,P00097242,F,0-17,11,C,0,0,8,15,16,8465';
+26         put '1000006,P00057642,M,18-25,1,C,1,1,6,2,14,15469';
+27         put '1000008,P00068942,F,55+,5,A,4+,0,1,5,14,11427';
+28         put '1000012,P00069042,M,55+,5,C,1,0,15,5,,6924';
+29         put '1000009,P00200242,M,0-17,17,C,0,0,15,,14,9967';
+30         put '1000011,P00025842,M,36-45,18,B,2,1,15,8,,5673';
+31         put '1000006,P00025842,M,18-25,1,C,1,1,8,,,21054';
+32         put '1000004,P00068942,M,46-50,13,A,4+,0,2,5,,7629';
+33         put '1000004,P00285442,M,46-50,13,A,4+,0,5,2,14,15674';
+34         put '1000005,P00068942,M,51-55,20,C,0,1,8,8,,11653';
+35         put '1000006,P00085442,M,18-25,1,C,1,1,1,5,,11266';
+36         put '1000004,P00097242,M,46-50,13,A,4+,0,8,2,,11472';
+37         put '1000013,P00068942,F,26-35,16,B,2,1,15,2,,6731';
+38         put '1000008,P00068942,F,55+,5,A,4+,0,6,8,14,13170';
+39         put '1000008,P00087842,F,55+,5,A,4+,0,1,5,16,1102';
+40         put '1000003,P00110742,M,0-17,13,B,0,0,6,5,,15743';
+41         put '1000011,P00087842,M,36-45,18,B,2,1,3,,,901';
+42         put '1000001,P00068942,M,18-25,12,C,0,0,15,2,,4762';
+43         put '1000007,P00285442,M,18-25,17,A,4+,1,3,5,14,7172';
+44         put '1000005,P00200242,M,51-55,20,C,0,1,8,8,,13930';
+45         put '1000014,P00097242,M,46-50,2,A,4+,1,15,8,,19315';
+46         put '1000014,P00200242,M,46-50,2,A,4+,1,4,,16,5175';
+47         put '1000009,P00069042,M,0-17,17,C,0,0,6,5,,5108';
+48         put '1000003,P00069042,M,0-17,13,B,0,0,8,2,,10881';
+49         put '1000011,P00200242,M,36-45,18,B,2,1,8,15,14,2061';
+50         put '1000004,P00057642,M,46-50,13,A,4+,0,1,2,,18606';
+51         put '1000001,P00110742,M,18-25,12,C,0,0,1,15,,16765';
+52         put '1000010,P00200242,F,18-25,15,C,4+,1,15,8,,17674';
+53         put '1000013,P00200242,F,26-35,16,B,2,1,2,,,6838';
+54         put '1000014,P00057642,M,46-50,2,A,4+,1,6,2,,10554';
+55         put '1000002,P00097242,F,0-17,11,C,0,0,6,2,16,10121';
+56         put '1000013,P00285442,F,26-35,16,B,2,1,2,8,16,4697';
+57         put '1000008,P00087842,F,55+,5,A,4+,0,1,15,,22083';
+58         put '1000014,P00034242,M,46-50,2,A,4+,1,15,15,,11312';
+59         put '1000007,P00069042,M,18-25,17,A,4+,1,5,2,,11274';
+60         put '1000009,P00025842,M,0-17,17,C,0,0,15,2,,17155';
+61         put '1000010,P00248942,F,18-25,15,C,4+,1,1,2,16,2954';
+62         put '1000005,P00034242,M,51-55,20,C,0,1,2,8,16,22350';
+63         put '1000014,P00200242,M,46-50,2,A,4+,1,4,5,,18897';
+64         put '1000008,P00068942,F,55+,5,A,4+,0,1,8,14,6207';
+65         put '1000007,P00285442,M,18-25,17,A,4+,1,5,2,14,2944';
+66         put '1000010,P00057642,F,18-25,15,C,4+,1,1,8,14,578';
+67         put '1000006,P00087842,M,18-25,1,C,1,1,4,8,,1615';
+68         put '1000009,P00069042,M,0-17,17,C,0,0,1,5,,6135';
+69         put '1000004,P00285442,M,46-50,13,A,4+,0,4,,16,14804';
+70         put '1000009,P00285442,M,0-17,17,C,0,0,5,8,14,1410';
+71         put '1000001,P00200242,M,18-25,12,C,0,0,8,,16,15756';
+72         put '1000004,P00200242,M,46-50,13,A,4+,0,3,15,,13080';
+73         put '1000009,P00085442,M,0-17,17,C,0,0,2,5,,23357';
+74         put '1000012,P00087842,M,55+,5,C,1,0,6,8,14,667';
+75         put '1000002,P00069042,F,0-17,11,C,0,0,5,15,16,2968';
+76         put '1000011,P00085442,M,36-45,18,B,2,1,8,8,,22897';
+77         put '1000005,P00057642,M,51-55,20,C,0,1,2,5,,318';
+78         put '1000005,P00085442,M,51-55,20,C,0,1,5,,,1328';
+79         run;
+NOTE: Writing to fileref trainsmp (/tmp/work/r_422887bff4d640bc91b142203953325c/train.csv)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80         LIBNAME FRIDAY ".";
+NOTE: Libref FRIDAY was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_422887bff4d640bc91b142203953325c
+81         /*IMPORT TRAIN DATA*/
+82         PROC IMPORT
+83         DATAFILE="train.csv"
+84         DBMS=CSV
+85         OUT=FRIDAY.MYDATA
+86         REPLACE;
+87
+88         GETNAMES=YES;
+89         RUN;
+70 rows created in FRIDAY.MYDATA from train.csv.
+NOTE: FRIDAY.MYDATA data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+90         /*PRESENTATION 1. INTRODUCTION - METHODOLOGY*/
+91         TITLE "EXPLORE THE BLACK FRIDAY DATA";
+92         PROC CONTENTS DATA = FRIDAY.MYDATA;
+93         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         /*OBSERVATIONS*/
+96         PROC PRINT DATA=FRIDAY.MYDATA (OBS=2) NOOBS LABEL ; RUN;
+
+NOTE: There were 2 observations read from the data set FRIDAY.MYDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         TITLE 'MISSING VALUE IN ALL VARIABLES';
+99         /* CREATE A FORMAT TO GROUP MISSING AND NONMISSING */
+100        PROC FORMAT;
+101         VALUE $MISSFMT ' '='MISSING' OTHER='NOT MISSING';
+102         VALUE  MISSFMT  . ='MISSING' OTHER='NOT MISSING';
+103        RUN;
+NOTE: Format $MISSFMT has been output.
+NOTE: Format MISSFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104
+105        PROC FREQ DATA=FRIDAY.MYDATA;
+106        FORMAT _CHAR_ $MISSFMT.; /* APPLY FORMAT FOR THE DURATION OF THIS PROC */
+107        TABLES _CHAR_ / MISSING MISSPRINT NOCUM NOPERCENT;
+108        FORMAT _NUMERIC_ MISSFMT.;
+109        TABLES _NUMERIC_ / MISSING MISSPRINT NOCUM NOPERCENT;
+110        RUN;
+NOTE: There were 70 observations read from the data set FRIDAY.MYDATA.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        /*UNIVARIATE ANALYSIS*/
+113        DATA FRIDAY.CLEAN;
+114        SET FRIDAY.MYDATA;
+115        DROP PRODUCT_CATEGORY_3
+116        RETAIN _PRODUCT_CATEGORY_2;
+117        IF NOT MISSING(PRODUCT_CATEGORY_2) THEN _PRODUCT_CATEGORY_2=PRODUCT_CATEGORY_2;
+118        ELSE PRODUCT_CATEGORY_2=PRODUCT_CATEGORY_1;
+119        DROP _PRODUCT_CATEGORY_2;
+120        RUN;
+WARNING: The variable RETAIN in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 70 observations read from the data set FRIDAY.MYDATA.
+NOTE: The data set FRIDAY.CLEAN has 70 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+121
+122        DATA TEST;
+123        SET FRIDAY.CLEAN;
+124        DIST_PROD = CATX('-',PRODUCT_CATEGORY_1, PRODUCT_CATEGORY_2);
+125        RUN;
+
+NOTE: There were 70 observations read from the data set FRIDAY.CLEAN.
+NOTE: The data set WORK.TEST has 70 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

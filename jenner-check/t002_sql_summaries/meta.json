@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_sql_summaries",
+  "source_file": "KshitijMamgain-FinalCodes.sas",
+  "source_blob_sha": "a49b482aac01534d258db3c9a57a201bdb779917",
+  "source_commit": "049e2ff5d86aa95677f3e32df1afdd04d5bb5b0f",
+  "notes": "The PROC SQL summary tables (DIST_COUNT, UNQ_CUST, CUST_PUR, AGGRE, PROD_DISTR) and PROC MEANS on PROD_DISTR. Edits: DATA TEST moved ahead of the SQL that reads it; autoexec supplies a 70-row FRIDAY.CLEAN sample."
+}

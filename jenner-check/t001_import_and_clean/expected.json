@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-31T09:47:20.256638Z",
+  "_captured_run_id": "r_422887bff4d640bc91b142203953325c",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: FRIDAY.MYDATA data set was successfully created.",
+    "NOTE: The data set FRIDAY.CLEAN has 70 observations and 11 variables.",
+    "NOTE: The data set WORK.TEST has 70 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable RETAIN in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

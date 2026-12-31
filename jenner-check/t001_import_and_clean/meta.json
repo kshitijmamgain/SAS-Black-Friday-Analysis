@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_import_and_clean",
+  "source_file": "KshitijMamgain-FinalCodes.sas",
+  "source_blob_sha": "a49b482aac01534d258db3c9a57a201bdb779917",
+  "source_commit": "049e2ff5d86aa95677f3e32df1afdd04d5bb5b0f",
+  "notes": "PROC IMPORT of train.csv, PROC CONTENTS/PRINT, the missing-value FORMAT + FREQ, and the CLEAN/TEST DATA steps. Edits: LIBNAME path and DATAFILE path made relative; autoexec writes a 70-row sample train.csv."
+}

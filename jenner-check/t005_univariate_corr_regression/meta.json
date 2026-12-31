@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_univariate_corr_regression",
+  "source_file": "KshitijMamgain-FinalCodes.sas",
+  "source_blob_sha": "a49b482aac01534d258db3c9a57a201bdb779917",
+  "source_commit": "049e2ff5d86aa95677f3e32df1afdd04d5bb5b0f",
+  "notes": "PROC UNIVARIATE by marital status, PROC CORR, the REGRES_ dummy-coding DATA step, PROC GLM, PROC REG, PROC STANDARD and the standardized GLM. Edits: SQL prep steps repeated ahead of them; autoexec supplies a 70-row FRIDAY.CLEAN sample."
+}

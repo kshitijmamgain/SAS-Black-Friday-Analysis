@@ -1,0 +1,175 @@
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     1
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  Purchase
+                                                   Marital_Status = 0
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  Purchase
+                                                   Marital_Status = 1
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     3
+
+                                                   The CORR Procedure
+
+                                            1  With Variables:  TOTAL_AMT
+                                            1       Variables:  TOTAL_PRODS
+
+
+                                                   Simple Statistics
+
+                 Variable            N         Mean      Std Dev         Sum      Minimum      Maximum
+
+                 TOTAL_AMT          14  52991.50000  18516.12501      741881  18266.00000  84819.00000
+                 TOTAL_PRODS        14      5.00000      1.17670    70.00000      3.00000      7.00000
+
+
+                                        Pearson Correlation Coefficients, N = 14
+                                              Prob > |r| under H0: Rho=0
+
+                                                            TOTAL_PRODS
+
+                                                TOTAL_AMT       0.91826
+                                                                 <.0001
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     4
+
+                                                   The CORR Procedure
+
+                                           1  With Variables:  AVG_SALES
+                                           1       Variables:  NUMBER_OF_CUST
+
+
+                                                   Simple Statistics
+
+                 Variable               N         Mean     Std Dev         Sum     Minimum      Maximum
+
+                 AVG_SALES             52  10483.92308  6711.89002      545164   667.00000  23347.00000
+                 NUMBER_OF_CUST        52      1.28846     0.49849    67.00000     1.00000      3.00000
+
+
+                                        Pearson Correlation Coefficients, N = 52
+                                              Prob > |r| under H0: Rho=0
+
+                                                          NUMBER_OF_CUST
+
+                                               AVG_SALES         0.06336
+                                                                  0.6555
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     5
+
+                                                   The GLM Procedure
+                                                Class Level Information              
+
+                                  Class         Levels  Values                       
+                                  ----------  --------  -----------------------------
+                                  Occupation        11  1 2 5 11 12 13 15 16 17 18 20
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     6
+
+                                                   The GLM Procedure
+                                             Dependent Variable: TOTAL_AMT                     
+
+                                                        Sum of                                 
+                         Source                 DF     Squares  Mean Square   F Value    Pr > F
+                         ---------------  --------  ----------  -----------  --------  --------
+                         Model                   4  2083245502    520811375      1.97    0.1822
+                         Error                   9  2373764008    263751556                    
+                         Corrected Total        13  4457009510                                 
+
+                                     R-Square  Coeff Var  Root MSE  TOTAL_AMT Mean
+                                     --------  ---------  --------  --------------
+                                     0.467409   30.64724  16240.43        52991.50
+
+                        Source                 DF  Type III SS  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        SEX                     1  625263687.3  625263687.3      2.37    0.1580
+                        CITY_CATEGORY_A         1  129159798.4  129159798.4      0.49    0.5017
+                        CITY_CATEGORY_B         1  552083810.0  552083810.0      2.09    0.1819
+                        MEDIAN_AGE              1   85205651.9   85205651.9      0.32    0.5837
+
+                                                               Standard                    
+                             Parameter            Estimate        Error   t Value  Pr > |t|
+                             ---------------  ------------  -----------  --------  --------
+                             Intercept         52720.23215  11455.91148      4.60    0.0013
+                             SEX              -14851.30059   9645.62559     -1.54    0.1580
+                             CITY_CATEGORY_A    7710.33747  11018.11303      0.70    0.5017
+                             CITY_CATEGORY_B  -16246.43717  11229.31191     -1.45    0.1819
+                             MEDIAN_AGE          169.31297    297.88837      0.57    0.5837
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     7
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                             Dependent Variable: TOTAL_AMT                                              
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                                  Analysis of Variance                        
+
+                                                       Sum of      Mean
+                          Source                 DF     Squares     Square   F Value    Pr > F
+                          ---------------  --------  ----------  ---------  --------  --------
+                          Model                   1   779248479  779248479      2.54    0.1368
+                          Error                  12  3677761031  306480086                    
+                          Corrected Total        13  4457009510                               
+
+                               Root MSE               17507    R-Square            0.1748
+                               Dependent Mean         52992    Adj R-Sq            0.1061
+                               Coeff Var           33.03657
+
+                                                  Parameter Estimates                      
+
+                                                  Parameter    Standard                    
+                             Variable         DF   Estimate       Error   t Value  Pr > |t|
+                             ---------  --------  ---------  ----------  --------  --------
+                             Intercept         1      57710  5536.06436     10.42    <.0001
+                             SEX               1     -16515       10357     -1.59    0.1368
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     8
+
+                                                   The GLM Procedure
+                                                Class Level Information              
+
+                                  Class         Levels  Values                       
+                                  ----------  --------  -----------------------------
+                                  Occupation        11  1 2 5 11 12 13 15 16 17 18 20
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     9
+
+                                                   The GLM Procedure
+                                             Dependent Variable: TOTAL_AMT                     
+
+                                                        Sum of                                 
+                         Source                 DF     Squares  Mean Square   F Value    Pr > F
+                         ---------------  --------  ----------  -----------  --------  --------
+                         Model                   4  2083245502    520811375      1.97    0.1822
+                         Error                   9  2373764008    263751556                    
+                         Corrected Total        13  4457009510                                 
+
+                                     R-Square  Coeff Var  Root MSE  TOTAL_AMT Mean
+                                     --------  ---------  --------  --------------
+                                     0.467409   30.64724  16240.43        52991.50
+
+                        Source                 DF  Type III SS  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        SEX                     1  625263687.3  625263687.3      2.37    0.1580
+                        CITY_CATEGORY_A         1  129159798.4  129159798.4      0.49    0.5017
+                        CITY_CATEGORY_B         1  552083810.0  552083810.0      2.09    0.1819
+                        MEDIAN_AGE              1   85205651.9   85205651.9      0.32    0.5837
+
+                                                              Standard                    
+                             Parameter           Estimate        Error   t Value  Pr > |t|
+                             ---------------  -----------  -----------  --------  --------
+                             Intercept        52991.50000  4340.437407     12.21    <.0001
+                             SEX              -6962.39711  4521.939025     -1.54    0.1580
+                             CITY_CATEGORY_A   3614.66196  5165.371062      0.70    0.5017
+                             CITY_CATEGORY_B  -6917.98174  4781.612971     -1.45    0.1819
+                             MEDIAN_AGE        2822.36969  4965.662664      0.57    0.5837
+

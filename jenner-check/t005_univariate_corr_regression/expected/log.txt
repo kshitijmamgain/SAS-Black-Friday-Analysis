@@ -1,0 +1,247 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* small sample standing in for FRIDAY.CLEAN (train.csv is not in the repo) */
+5          libname friday ".";
+NOTE: Libref FRIDAY was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_0dc1d52cdf604ae792d7951c40f62d0a
+6          data friday.clean;
+7          infile datalines;
+8          length User_ID 8 Product_ID $9 Gender $1 Age $5 Occupation 8 City_Category $1 Stay_In_Current_City_Years $2 Marital_Status 8 Product_Category_1 8 Product_Category_2 8 Product_Category_3 8 Purchase 8;
+9          input User_ID Product_ID $ Gender $ Age $ Occupation City_Category $ Stay_In_Current_City_Years $ Marital_Status Product_Category_1 Product_Category_2 Product_Category_3 Purchase;
+10         datalines;
+81         ;
+82         run;
+
+NOTE: The data set FRIDAY.CLEAN has 70 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83         DATA TEST;
+84         SET FRIDAY.CLEAN;
+85         DIST_PROD = CATX('-',PRODUCT_CATEGORY_1, PRODUCT_CATEGORY_2);
+86         RUN;
+
+NOTE: There were 70 observations read from the data set FRIDAY.CLEAN.
+NOTE: The data set WORK.TEST has 70 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88         PROC SQL;
+89         CREATE TABLE DIST_COUNT AS
+90         SELECT GENDER, CITY_CATEGORY, COUNT(DISTINCT USER_ID) AS TOTAL_CUST,
+91         		COUNT(DISTINCT PRODUCT_ID) AS DIST_PRODS
+92         FROM TEST
+93         GROUP BY CITY_CATEGORY, GENDER;
+NOTE: Table WORK.DIST_COUNT created, with 6 rows and 4 columns.
+94         QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+95
+96
+97         /*PURCHASE PER CUSTOMER*/
+98         PROC SQL;
+99         CREATE TABLE UNQ_CUST AS
+100        SELECT DISTINCT USER_ID,
+101        				GENDER,
+102        				AGE,
+103        				OCCUPATION,
+104        				MARITAL_STATUS,
+105        				CITY_CATEGORY,
+106        				STAY_IN_CURRENT_CITY_YEARS
+107        FROM TEST
+108        ;
+NOTE: Table WORK.UNQ_CUST created, with 14 rows and 7 columns.
+109        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+110        PROC SQL;
+111        CREATE TABLE CUST_PUR AS
+112        SELECT USER_ID,
+113        	   SUM(PURCHASE) AS TOTAL_AMT,
+114        	   COUNT(PRODUCT_CATEGORY_1) AS TOTAL_PRODS
+115        FROM TEST
+116        GROUP BY USER_ID;
+NOTE: Table WORK.CUST_PUR created, with 14 rows and 3 columns.
+117        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+118
+119        PROC SQL;
+120        CREATE TABLE AGGRE AS
+121        SELECT *
+122        FROM CUST_PUR C
+123        JOIN UNQ_CUST U
+124        ON C.USER_ID = U.USER_ID;
+WARNING: Variable user_id already exists on file WORK.AGGRE.
+NOTE: Table WORK.AGGRE created, with 14 rows and 9 columns.
+125        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+126
+127        PROC SQL;
+128        CREATE TABLE PROD_DISTR AS
+129        SELECT DIST_PROD,
+130        	   COUNT(DISTINCT USER_ID)AS NUMBER_OF_CUST,
+131        	   SUM(PURCHASE) AS TOTAL_SALES,
+132        	   AVG(PURCHASE) AS AVG_SALES,
+133        	   CITY_CATEGORY
+134        FROM TEST
+135        GROUP BY DIST_PROD, CITY_CATEGORY
+136        ;
+NOTE: Table WORK.PROD_DISTR created, with 52 rows and 5 columns.
+137        QUIT;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+138
+139        PROC UNIVARIATE DATA=TEST;
+140          CLASS MARITAL_STATUS;
+141          VAR PURCHASE;      /* COMPUTES DESCRIPTIVE STATISITCS */
+142          HISTOGRAM PURCHASE / NORMAL MIDPOINTS=(250 TO 25000 BY 2500) NROWS=2 ODSTITLE="PURCHASE DISTRIBUTION BY MARITAL STATUS";
+143          ODS SELECT HISTOGRAM; /* DISPLAY ON THE HISTOGRAMS */
+144        RUN;
+NOTE: There were 70 observations read from the data set WORK.TEST.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+145        QUIT;
+146
+147        PROC CORR DATA = AGGRE;
+148         VAR TOTAL_PRODS;
+149         WITH TOTAL_AMT;
+150        RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+151
+152        PROC CORR DATA = PROD_DISTR;
+153         VAR NUMBER_OF_CUST;
+154         WITH AVG_SALES;
+155        RUN;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156
+157        DATA REGRES_ (DROP = GENDER STAY_IN_CURRENT_CITY_YEARS CITY_CATEGORY AGE);
+158        SET AGGRE;
+159        IF GENDER = 'M' THEN SEX = 0;
+160        ELSE SEX = 1;
+161
+162        IF STAY_IN_CURRENT_CITY_YEARS = '4+' THEN YEARS = 4;
+163        ELSE IF STAY_IN_CURRENT_CITY_YEARS = '3' THEN YEARS = 3;
+164        ELSE IF STAY_IN_CURRENT_CITY_YEARS = '2' THEN YEARS = 2;
+165        ELSE IF STAY_IN_CURRENT_CITY_YEARS = '1' THEN YEARS = 1;
+166        ELSE YEARS = 0;
+167
+168        IF CITY_CATEGORY = 'A' THEN CITY_CATEGORY_A = 1;
+169        ELSE CITY_CATEGORY_A =0;
+170        IF CITY_CATEGORY = 'B' THEN CITY_CATEGORY_B = 1;
+171        ELSE CITY_CATEGORY_B =0;
+172        IF CITY_CATEGORY = 'B' THEN CITY_CATEGORY_C = 1;
+173        ELSE CITY_CATEGORY_C =0;
+174
+175        IF AGE = '0-17' THEN MEDIAN_AGE = 16;
+176        ELSE IF AGE = '18-25' THEN MEDIAN_AGE = 23;
+177        ELSE IF AGE = '26-35' THEN MEDIAN_AGE = 30;
+178        ELSE IF AGE = '36-45' THEN MEDIAN_AGE = 40;
+179        ELSE IF AGE = '46-50' THEN MEDIAN_AGE = 48;
+180        ELSE IF AGE = '51-55' THEN MEDIAN_AGE = 53;
+181        ELSE MEDIAN_AGE = 60;
+182        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.AGGRE.
+NOTE: The data set WORK.REGRES_ has 14 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183
+184        PROC GLM DATA = REGRES_;
+185          CLASS OCCUPATION;
+186          MODEL TOTAL_AMT
+187              = SEX CITY_CATEGORY_A CITY_CATEGORY_B MEDIAN_AGE / SOLUTION SS3;
+188          MANOVA H=_ALL_;
+189        RUN;
+190        QUIT;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+191
+192        PROC REG DATA=REGRES_;
+193          MODEL TOTAL_AMT = SEX ;
+194          PLOT TOTAL_AMT * SEX ;
+195        RUN;
+196
+197        DATA REGRESS_2;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+198        SET REGRES_(DROP = USER_ID);
+199        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.REGRES_.
+NOTE: The data set WORK.REGRESS_2 has 14 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+200
+201        PROC STANDARD DATA=REGRESS_2 MEAN=0 STD=1 OUT=ZREGRESS;
+202        VAR MARITAL_STATUS SEX YEARS CITY_CATEGORY_A CITY_CATEGORY_B MEDIAN_AGE;
+203        RUN;
+
+NOTE: There were 14 observations read from the data set WORK.REGRESS_2.
+NOTE: The data set WORK.ZREGRESS has 14 observations and 10 variables.
+NOTE: PROCEDURE STANDARD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+204
+205        PROC GLM DATA = ZREGRESS;
+206          CLASS OCCUPATION;
+207          MODEL TOTAL_AMT
+208              = SEX CITY_CATEGORY_A CITY_CATEGORY_B MEDIAN_AGE / SOLUTION SS3;
+209          MANOVA H=_ALL_;
+210        RUN;
+211        QUIT;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+212
