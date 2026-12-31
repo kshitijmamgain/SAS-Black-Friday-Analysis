@@ -1,0 +1,21 @@
+{
+  "_captured_at": "2026-12-31T09:47:20.260545Z",
+  "_captured_run_id": "r_0dc1d52cdf604ae792d7951c40f62d0a",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set FRIDAY.CLEAN has 70 observations and 12 variables.",
+    "NOTE: PROCEDURE GLM used (Total process time):",
+    "NOTE: PROCEDURE REG used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Variable user_id already exists on file WORK.AGGRE."
+    ]
+  }
+}

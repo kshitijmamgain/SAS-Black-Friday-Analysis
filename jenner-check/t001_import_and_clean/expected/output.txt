@@ -1,0 +1,111 @@
+                                             EXPLORE THE BLACK FRIDAY DATA       09:46 Thursday, December 31, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        FRIDAY.MYDATA          Observations          70
+                          Member Type          DATA                   Variables             12
+                          Engine               PARQUET                Indexes               0
+                          Created              12/31/2026 09:46:19    Observation Length    80
+                          Last Modified        12/31/2026 09:46:19    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                         Data Set Page Size  8192
+                                         Max Obs per Page    101
+                                         Filename            ././mydata.parquet
+                                         Release Created     1.5.150
+                                         Host Created        LINUX
+                                         Inode Number        2191456
+                                         Access Permission   rw-r--r--
+                                         File Size (bytes)   10012
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                          #    Variable                      Type    Len    Format    Informat
+
+                          4    Age                           Char      5    $5.       $5.
+                          6    City_Category                 Char      1    $1.       $1.
+                          3    Gender                        Char      1    $1.       $1.
+                          8    Marital_Status                Num       8              BEST32.
+                          5    Occupation                    Num       8              BEST32.
+                          9    Product_Category_1            Num       8              BEST32.
+                         10    Product_Category_2            Num       8              BEST32.
+                         11    Product_Category_3            Num       8              BEST32.
+                          2    Product_ID                    Char      9    $9.       $9.
+                         12    Purchase                      Num       8              BEST32.
+                          7    Stay_In_Current_City_Years    Char      2    $2.       $2.
+                          1    User_ID                       Num       8              BEST32.
+
+                                             EXPLORE THE BLACK FRIDAY DATA       09:46 Thursday, December 31, 2026     2
+
+                          Product_                                       City_              Stay_
+               User_ID    ID           Gender    Age      Occupation    Category    In_Current_City_Years
+
+               1000003    P00069042      M       0-17         13           B                 0
+               1000002    P00068942      F       0-17         11           C                 0
+
+               Marital_     Product_      Product_      Product_
+                Status     Category_1    Category_2    Category_3    Purchase
+
+                   0            2            15             .          22096
+                   0            8             8             .          11674
+
+                                             MISSING VALUE IN ALL VARIABLES      09:46 Thursday, December 31, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                Product_ID     Frequency
+                                                ------------------------
+                                                NOT MISSING          70
+
+                                                Gender         Frequency
+                                                ------------------------
+                                                NOT MISSING          70
+
+                                                Age            Frequency
+                                                ------------------------
+                                                NOT MISSING          70
+
+                                               City_Category    Frequency
+                                               --------------------------
+                                               NOT MISSING            70
+
+                                        Stay_In_Current_City_Years    Frequency
+                                        ---------------------------------------
+                                        NOT MISSING                         70
+
+                                                User_ID        Frequency
+                                                ------------------------
+                                                NOT MISSING          70
+
+                                                Occupation     Frequency
+                                                ------------------------
+                                                NOT MISSING          70
+
+                                              Marital_Status    Frequency
+                                              ---------------------------
+                                              NOT MISSING             70
+
+                                            Product_Category_1    Frequency
+                                            -------------------------------
+                                            NOT MISSING                 70
+
+                                            Product_Category_2    Frequency
+                                            -------------------------------
+                                            MISSING                     10
+                                            NOT MISSING                 60
+
+                                            Product_Category_3    Frequency
+                                            -------------------------------
+                                            MISSING                     42
+                                            NOT MISSING                 28
+
+                                                Purchase       Frequency
+                                                ------------------------
+                                                NOT MISSING          70

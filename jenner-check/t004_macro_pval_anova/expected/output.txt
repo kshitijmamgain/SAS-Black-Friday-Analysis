@@ -1,0 +1,194 @@
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     1
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information            
+
+                                     Class                         Levels  Values  
+                                     --------------------------  --------  --------
+                                     Stay_In_Current_City_Years         4  0 1 2 4+
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                             Dependent Variable: TOTAL_AMT
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Stay_In_Current_City     3 2149911809.9000  716637269.9667       3.11     0.0757
+                    Error                   10 2307097699.6000  230709769.9600
+                    Corrected Total         13 4457009509.5000
+
+                                R-Square: 0.4824  Root MSE: 15189.1333  Mean: 52991.5000
+
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     2
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information     
+
+                                           Class            Levels  Values  
+                                           -------------  --------  --------
+                                           City_Category         3  A B C   
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                             Dependent Variable: TOTAL_AMT
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    City_Category            2 1342220465.6429  671110232.8214       2.37     0.1394
+                    Error                   11 3114789043.8571  283162640.3506
+                    Corrected Total         13 4457009509.5000
+
+                                R-Square: 0.3011  Root MSE: 16827.4371  Mean: 52991.5000
+
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     3
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              Gender           2  F M     
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                             Dependent Variable: TOTAL_AMT
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Gender                   1  779248478.7500  779248478.7500       2.54     0.1368
+                    Error                   12 3677761030.7500  306480085.8958
+                    Corrected Total         13 4457009509.5000
+
+                                R-Square: 0.1748  Root MSE: 17506.5726  Mean: 52991.5000
+
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     4
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information                  
+
+                               Class       Levels  Values                                
+                               --------  --------  --------------------------------------
+                               Age              7  0-17 18-25 26-35 36-45 46-50 51-55 55+
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                             Dependent Variable: TOTAL_AMT
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Age                      6 3496759297.5833  582793216.2639       4.25     0.0399
+                    Error                    7  960250211.9167  137178601.7024
+                    Corrected Total         13 4457009509.5000
+
+                                R-Square: 0.7846  Root MSE: 11712.3269  Mean: 52991.5000
+
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     5
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information      
+
+                                           Class             Levels  Values  
+                                           --------------  --------  --------
+                                           Marital_Status         2  0 1     
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                             Dependent Variable: TOTAL_AMT
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Marital_Status           1   44375401.7857   44375401.7857       0.12     0.7343
+                    Error                   12 4412634107.7143  367719508.9762
+                    Corrected Total         13 4457009509.5000
+
+                                R-Square: 0.0100  Root MSE: 19176.0139  Mean: 52991.5000
+
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     6
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information                  
+
+                               Class       Levels  Values                                
+                               --------  --------  --------------------------------------
+                               Age              7  0-17 18-25 26-35 36-45 46-50 51-55 55+
+
+                                         Number of Observations Read        14
+                                         Number of Observations Used        14
+
+                                             Dependent Variable: Occupation
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    Age                      6        264.4405         44.0734       1.33     0.3556
+                    Error                    7        231.9167         33.1310
+                    Corrected Total         13        496.3571
+
+                                   R-Square: 0.5328  Root MSE: 5.7559  Mean: 11.7857
+
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     7
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information                                                 
+
+Class        Levels  Values                                                                                             
+---------  --------  ---------------------------------------------------------------------------------------------------
+DIST_PROD        32  1-15 1-2 1-5 1-8 15-. 15-15 15-2 15-5 15-8 2-. 2-15 2-2 2-5 2-8 3-. 3-15 3-5 4-. 4-5 4-8 5-. 5-15  
+                     5-2 5-8 6-15 6-2 6-5 6-8 8-. 8-15 8-2 8-8                                                          
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                           Dependent Variable: NUMBER_OF_CUST
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    DIST_PROD               31          7.3397          0.2368       0.89     0.6258
+                    Error                   20          5.3333          0.2667
+                    Corrected Total         51         12.6731
+
+                                    R-Square: 0.5792  Root MSE: 0.5164  Mean: 1.2885
+
+
+                                                   The Jenner System             09:46 Thursday, December 31, 2026     8
+
+
+                                                  The ANOVA Procedure
+                                                Class Level Information                                                 
+
+Class        Levels  Values                                                                                             
+---------  --------  ---------------------------------------------------------------------------------------------------
+DIST_PROD        32  1-15 1-2 1-5 1-8 15-. 15-15 15-2 15-5 15-8 2-. 2-15 2-2 2-5 2-8 3-. 3-15 3-5 4-. 4-5 4-8 5-. 5-15  
+                     5-2 5-8 6-15 6-2 6-5 6-8 8-. 8-15 8-2 8-8                                                          
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        52
+
+                                             Dependent Variable: AVG_SALES
+
+                    Source                  DF  Sum of Squares     Mean Square    F Value     Pr > F
+                    --------------------------------------------------------------------------------
+                    DIST_PROD               31 1434549995.8173   46275806.3167       1.07     0.4439
+                    Error                   20  862972854.8750   43148642.7437
+                    Corrected Total         51 2297522850.6923
+
+                                R-Square: 0.6244  Root MSE: 6568.7626  Mean: 10483.9231
+
+
